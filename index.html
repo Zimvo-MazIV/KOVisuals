@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KO Visuals – Photography and Graphic Design</title>
+<meta name="description" content="KO Visuals is a youth-led photography and graphic design studio by Ongama and Khalipha. Book a shoot or a poster design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e14;--panel:#141722;--line:#2a2e3d;--text:#eef0f5;--muted:#a3a9bb;--accent:#e3b15c;--serif:"Instrument Serif",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.75rem;padding-bottom:.75rem}
+header img{height:46px;display:block}
+nav{display:flex;gap:1.5rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+/* viewfinder frame: the brackets from the logo, reused */
+.frame{position:relative}
+.frame::before,.frame::after{content:"";position:absolute;width:28px;height:28px;border:2px solid var(--accent);pointer-events:none}
+.frame::before{top:0;left:0;border-right:0;border-bottom:0}
+.frame::after{bottom:0;right:0;border-left:0;border-top:0}
+.hero{padding:5.5rem 0 5rem}
+.hero .frame{padding:3.5rem 2.5rem;max-width:860px}
+h1{font:400 clamp(2.6rem,7vw,5rem)/1.04 var(--serif);letter-spacing:-.01em}
+.hero p{max-width:34rem;margin-top:1.25rem;color:var(--muted);font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:1px solid var(--accent);text-decoration:none;font-weight:500;cursor:pointer;font-family:inherit;font-size:1rem;background:none;color:var(--text)}
+.btn.primary{background:var(--accent);color:#14110a}
+.btn:hover{filter:brightness(1.12)}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(2rem,4.5vw,3rem)/1.1 var(--serif);margin-bottom:.75rem}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:2.25rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.shot{aspect-ratio:4/5;background:linear-gradient(160deg,#1b1f2e,#10121a);border:1px solid var(--line);display:flex;align-items:flex-end;padding:1rem;color:var(--muted);font-size:.95rem;overflow:hidden;position:relative}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot span{position:relative;background:rgba(12,14,20,.75);padding:.2rem .5rem}
+.shot.wide{aspect-ratio:4/3}
+.cols{columns:240px;column-gap:1rem}
+.cols figure{break-inside:avoid;margin:0 0 1rem}
+.cols img{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel);cursor:zoom-in}
+.sub{font:400 1.7rem/1.2 var(--serif);margin:2rem 0 1rem}
+.notice{border:1px solid var(--line);background:var(--panel);padding:1.25rem 1.5rem;margin-top:2.5rem;color:var(--muted);font-size:.97rem}
+.notice h3{font:400 1.4rem var(--serif);color:var(--text);margin-bottom:.5rem}
+.notice p+p{margin-top:.75rem}
+dialog{background:var(--bg);border:1px solid var(--line);padding:0;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;max-width:92vw;max-height:88vh}
+.svc{border:1px solid var(--line);background:var(--panel);padding:1.75rem}
+.svc h3{font:400 1.7rem/1.15 var(--serif);margin-bottom:.5rem}
+.svc p{color:var(--muted)}
+.svc ul{margin:1rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.about{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.about p+p{margin-top:1rem;color:var(--muted)}
+.team{display:grid;gap:1rem}
+.team div{border-left:2px solid var(--accent);padding-left:1rem}
+.team strong{display:block;font:400 1.5rem var(--serif)}
+.team span{color:var(--muted)}
+form{display:grid;gap:1rem;max-width:560px}
+label{display:grid;gap:.35rem;font-weight:500}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:.7rem .8rem;width:100%}
+textarea{min-height:120px;resize:vertical}
+.note{color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+@media(max-width:560px){nav{gap:1rem}.hero .frame{padding:2.25rem 1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+/* Analytics: replace the ID below with your Google Analytics 4 Measurement ID (looks like G-ABC123XYZ). */
+var GA_ID="G-XXXXXXXXXX";
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(GA_ID.indexOf("XXXX")<0){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());gtag("config",GA_ID)}
+function track(n,p){if(GA_ID.indexOf("XXXX")<0)gtag("event",n,p||{})}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="KO Visuals home"><img src="logo.svg" alt="KO Visuals – Ongama and Khalipha, Photography, Graphic Design"></a>
+    <nav aria-label="Main">
+      <a href="#work" data-track="nav_work">Work</a>
+      <a href="#services" data-track="nav_services">Services</a>
+      <a href="#about" data-track="nav_about">About</a>
+      <a href="#book" data-track="nav_book">Book us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="frame">
+      <h1>Photos and posters that make your event hard to ignore.</h1>
+      <p>KO Visuals is a young creative team doing photography and graphic design. Tell us what you need and we will reply with a plan and a price.</p>
+      <div class="btns">
+        <a class="btn primary" href="#book" data-track="hero_book_click">Book a shoot or design</a>
+        <a class="btn" href="#work" data-track="hero_work_click">See our work</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p class="lead">Posters and photography from our portfolio. Tap an image to view it larger. Some posters include third-party material, see the <a href="#notice">portfolio notice</a>.</p>
+      <h3 class="sub">Posters</h3>
+      <div class="cols" id="posters"></div>
+      <h3 class="sub">Photography</h3>
+      <div class="cols" id="photos"></div>
+      <aside class="notice" id="notice">
+        <h3>Portfolio notice</h3>
+        <p>The posters and photographs shown here are kept for portfolio purposes only. They were not made for sale and have not been used to generate any revenue.</p>
+        <p>Every poster layout, edit and design is our own original work. Some posters, however, include third-party material that we did not create or own: images of The Weeknd, Avengers artwork and characters, and the Sharks logo and stadium images. These belong to their respective owners. We claim no ownership of them and no affiliation with, or endorsement by, any of those owners.</p>
+        <p>If you are a rights holder and would like something removed, please contact us and we will take it down promptly.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="lead">Two services, done properly. Prices are agreed with you before any work starts.</p>
+      <div class="grid">
+        <article class="svc">
+          <h3>Photography</h3>
+          <p>Photos you will be proud to share and print.</p>
+          <ul><li>Portraits and graduations</li><li>Events and functions</li><li>Product and business photos</li></ul>
+        </article>
+        <article class="svc">
+          <h3>Graphic design</h3>
+          <p>Clear, eye-catching designs for print and social media.</p>
+          <ul><li>Posters and flyers</li><li>Social media graphics</li><li>Invitations and branding</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>Made by young people, for the community</h2>
+        <p>KO Visuals gives young people a creative, professional way to spend their time and earn from their talent. Every booking helps the team learn real skills in photography, design and running a business.</p>
+        <p>When you book KO Visuals, you support local youth and get quality work in return.</p>
+      </div>
+      <div class="team">
+        <div><strong>Ongama</strong><span>Photography and design</span></div>
+        <div><strong>Khalipha</strong><span>Founder and lead</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2>Book us</h2>
+      <p class="lead">Fill in the details below. The button opens WhatsApp with your enquiry ready to send to Khalipha.</p>
+      <form id="enquiry">
+        <label>Your name <input id="name" required autocomplete="name"></label>
+        <label>What do you need?
+          <select id="service">
+            <option>Photography</option>
+            <option>Poster or flyer design</option>
+            <option>Social media graphics</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Date needed <input id="date" type="date"></label>
+        <label>Tell us more <textarea id="msg" required placeholder="Event, location, number of designs or photos, anything we should know"></textarea></label>
+        <button class="btn primary" type="submit">Send enquiry on WhatsApp</button>
+        <p class="note">Prefer to talk? WhatsApp or call <a href="tel:+27685378820" data-track="phone_click">068 537 8820</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 KO Visuals</span>
+    <span><a href="#notice">Portfolio notice: includes third-party material</a></span>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Image viewer"><img alt=""></dialog>
+<script src="gallery.js"></script>
+<script>
+(function(){
+var G=window.KO_GALLERY||{},dlg=document.getElementById('lightbox'),big=dlg.querySelector('img');
+function build(id,list){var box=document.getElementById(id);(list||[]).forEach(function(p){
+var fig=document.createElement('figure'),img=document.createElement('img');
+img.loading='lazy';img.src=encodeURI(p).replace(/#/g,'%23');
+img.alt=p.split('/').pop().replace(/\.[^.]+$/,'').replace(/^(poster|photography)-/i,'').replace(/[-_]+/g,' ');
+img.addEventListener('click',function(){big.src=img.src;big.alt=img.alt;dlg.showModal()});
+fig.appendChild(img);box.appendChild(fig)})}
+build('posters',G.posters);build('photos',G.photography);
+dlg.addEventListener('click',function(){dlg.close()});
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){var el=e.target.closest('[data-track]');if(el)track(el.getAttribute('data-track'))});
+document.getElementById('enquiry').addEventListener('submit',function(){track('enquiry_whatsapp',{service:document.getElementById('service').value})});
+document.getElementById('enquiry').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()};
+  var t='Hi KO Visuals, I am '+g('name')+'.\nService: '+g('service')+(g('date')?'\nDate needed: '+g('date'):'')+'\nDetails: '+g('msg');
+  window.open('https://wa.me/27685378820?text='+encodeURIComponent(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
