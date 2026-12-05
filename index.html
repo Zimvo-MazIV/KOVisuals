@@ -17,7 +17,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
 header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.75rem;padding-bottom:.75rem}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-top:.75rem;padding-bottom:.75rem}
 header img{height:46px;display:block}
 nav{display:flex;gap:1.5rem}
 nav a{text-decoration:none;color:var(--muted)}
@@ -70,7 +70,7 @@ textarea{min-height:120px;resize:vertical}
 .note{color:var(--muted);font-size:.95rem}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
-@media(max-width:560px){nav{gap:1rem}.hero .frame{padding:2.25rem 1.25rem}}
+@media(max-width:560px){nav{gap:.25rem 1rem;flex-wrap:wrap}header img{height:36px}.hero .frame{padding:2.25rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>
