@@ -43,9 +43,15 @@ h2{font:400 clamp(2rem,4.5vw,3rem)/1.1 var(--serif);margin-bottom:.75rem}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot span{position:relative;background:rgba(12,14,20,.75);padding:.2rem .5rem}
 .shot.wide{aspect-ratio:4/3}
-.cols{columns:240px;column-gap:1rem}
-.cols figure{break-inside:avoid;margin:0 0 1rem}
-.cols img{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--panel);cursor:zoom-in}
+.slider{position:relative}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch}
+.track figure{flex:0 0 auto;scroll-snap-align:start;margin:0}
+.track img{display:block;height:min(70vh,440px);width:auto;min-width:200px;max-width:86vw;object-fit:cover;border:1px solid var(--line);background:var(--panel);cursor:zoom-in}
+.track.photos img{height:min(55vh,340px)}
+.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:rgba(12,14,20,.85);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.snav.prev{left:.5rem}.snav.next{right:.5rem}
+.hint{color:var(--muted);font-size:.9rem;margin:-.5rem 0 .9rem}
+@media(hover:none){.snav{display:none}}
 .sub{font:400 1.7rem/1.2 var(--serif);margin:2rem 0 1rem}
 .notice{border:1px solid var(--line);background:var(--panel);padding:1.25rem 1.5rem;margin-top:2.5rem;color:var(--muted);font-size:.97rem}
 .notice h3{font:400 1.4rem var(--serif);color:var(--text);margin-bottom:.5rem}
@@ -111,9 +117,19 @@ function track(n,p){if(GA_ID.indexOf("XXXX")<0)gtag("event",n,p||{})}
       <h2>Our work</h2>
       <p class="lead">Posters and photography from our portfolio. Tap an image to view it larger. Some posters include third-party material, see the <a href="#notice">portfolio notice</a>.</p>
       <h3 class="sub">Posters</h3>
-      <div class="cols" id="posters"></div>
+      <p class="hint">Swipe or scroll sideways to see more &rarr;</p>
+      <div class="slider">
+        <button class="snav prev" type="button" aria-label="Previous posters">&lsaquo;</button>
+        <div class="track" id="posters" tabindex="0" role="region" aria-label="Posters"></div>
+        <button class="snav next" type="button" aria-label="Next posters">&rsaquo;</button>
+      </div>
       <h3 class="sub">Photography</h3>
-      <div class="cols" id="photos"></div>
+      <p class="hint">Swipe or scroll sideways to see more &rarr;</p>
+      <div class="slider">
+        <button class="snav prev" type="button" aria-label="Previous photos">&lsaquo;</button>
+        <div class="track photos" id="photos" tabindex="0" role="region" aria-label="Photos"></div>
+        <button class="snav next" type="button" aria-label="Next photos">&rsaquo;</button>
+      </div>
       <aside class="notice" id="notice">
         <h3>Portfolio notice</h3>
         <p>The posters and photographs shown here are kept for portfolio purposes only. They were not made for sale and have not been used to generate any revenue.</p>
@@ -198,6 +214,7 @@ img.alt=p.split('/').pop().replace(/\.[^.]+$/,'').replace(/^(poster|photography)
 img.addEventListener('click',function(){big.src=img.src;big.alt=img.alt;dlg.showModal()});
 fig.appendChild(img);box.appendChild(fig)})}
 build('posters',G.posters);build('photos',G.photography);
+document.querySelectorAll('.slider').forEach(function(sl){var t=sl.querySelector('.track');sl.querySelector('.prev').onclick=function(){t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'})};sl.querySelector('.next').onclick=function(){t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})}});
 dlg.addEventListener('click',function(){dlg.close()});
 })();
 </script>
